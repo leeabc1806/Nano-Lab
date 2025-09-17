@@ -1,0 +1,132 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portfolio · Minimal Gallery</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav">
+      <div class="brand">My Portfolio</div>
+      <nav class="main-nav">
+        <a href="#hero">Home</a>
+        <a href="#gallery">Gallery</a>
+        <a href="#about">About</a>
+        <a href="#blog">Blog</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <button class="menu-toggle" aria-label="Open Menu">☰</button>
+    </div>
+  </header>
+
+  <main>
+    <section id="hero" class="hero container reveal">
+      <h1>Build. Learn. Share.</h1>
+      <p class="lead">A minimal, fast portfolio and blog showcasing projects across categories.</p>
+      <div class="chips">
+        <span class="chip">Web</span>
+        <span class="chip">App</span>
+        <span class="chip">AI</span>
+        <span class="chip">Photography</span>
+      </div>
+    </section>
+
+    <section id="gallery" class="container reveal">
+      <div class="section-head">
+        <h2>Gallery</h2>
+        <div class="filters" role="tablist">
+          <button class="filter active" data-filter="all">All</button>
+          <button class="filter" data-filter="web">Web</button>
+          <button class="filter" data-filter="app">App</button>
+          <button class="filter" data-filter="ai">AI</button>
+          <button class="filter" data-filter="photo">Photo</button>
+        </div>
+      </div>
+
+      <div class="grid" id="grid">
+        <a class="card" href="projects/sample-web.html" data-category="web">
+          <img loading="lazy" src="https://picsum.photos/seed/web1/600/400" alt="Sample Web Project">
+          <div class="card-meta">
+            <h3>Responsive Web App</h3>
+            <p>Next.js, Tailwind, SSR</p>
+          </div>
+        </a>
+        <a class="card" href="projects/sample-app.html" data-category="app">
+          <img loading="lazy" src="https://picsum.photos/seed/app1/600/400" alt="Sample App Project">
+          <div class="card-meta">
+            <h3>Mobile Budget App</h3>
+            <p>Flutter, Riverpod</p>
+          </div>
+        </a>
+        <a class="card" href="projects/sample-ai.html" data-category="ai">
+          <img loading="lazy" src="https://picsum.photos/seed/ai1/600/400" alt="Sample AI Project">
+          <div class="card-meta">
+            <h3>Vision Classifier</h3>
+            <p>PyTorch, ONNX</p>
+          </div>
+        </a>
+        <a class="card" href="projects/sample-photo.html" data-category="photo">
+          <img loading="lazy" src="https://picsum.photos/seed/photo1/600/400" alt="Landscape Photo">
+          <div class="card-meta">
+            <h3>Monochrome Series</h3>
+            <p>Street · 35mm</p>
+          </div>
+        </a>
+      </div>
+    </section>
+
+    <section id="about" class="container reveal">
+      <h2>About</h2>
+      <p>Hi, I’m a developer and photographer. I enjoy building clean, performant interfaces and capturing moments. This site showcases projects and thoughts across web, app, AI, and photography.</p>
+    </section>
+
+    <section id="blog" class="container reveal">
+      <div class="section-head">
+        <h2>Blog</h2>
+        <p class="muted">Comments are stored locally as a demo.</p>
+      </div>
+      <article class="post">
+        <h3>Designing Minimal Interfaces</h3>
+        <p class="muted">2025-09-15 · UI/UX</p>
+        <p>Thoughts on typography, rhythm, and whitespace for clarity.</p>
+        <details>
+          <summary>Comments</summary>
+          <div class="comments" data-post-id="post-1"></div>
+          <form class="comment-form" data-post-id="post-1">
+            <input name="name" placeholder="Name" required>
+            <textarea name="comment" placeholder="Write a comment" required></textarea>
+            <button type="submit">Add Comment</button>
+          </form>
+        </details>
+      </article>
+    </section>
+
+    <section id="contact" class="container reveal">
+      <h2>Contact</h2>
+      <form id="contact-form">
+        <div class="form-row">
+          <input type="text" name="name" placeholder="Your name" required>
+          <input type="email" name="email" placeholder="Your email" required>
+        </div>
+        <textarea name="message" rows="5" placeholder="Your message" required></textarea>
+        <button type="submit">Send Message</button>
+        <p id="contact-status" class="muted" role="status"></p>
+      </form>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>&copy; <span id="year"></span> My Portfolio — Minimal · Black/White/Gray</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
+
